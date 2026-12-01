@@ -73,7 +73,7 @@ class WebTaskDetailTest extends TestCase
             ->getContent();
 
         $this->assertStringContainsString('max-w-[72ch]', $html);
-        $this->assertStringContainsString('prose prose-invert prose-board max-w-none text-sm text-zinc-300', $html);
+        $this->assertStringContainsString('prose prose-invert prose-board max-w-none text-sm text-secondary', $html);
         $this->assertMatchesRegularExpression('/<ul[^>]*>.*<li/s', $html);
         $this->assertMatchesRegularExpression('/<ol[^>]*>.*<li/s', $html);
     }
@@ -302,7 +302,7 @@ class WebTaskDetailTest extends TestCase
         $response = $this->actingAs($user)->get(route('tasks.show', $task));
         $response->assertSee('Induk');
         $response->assertSee('Balasan web');
-        $response->assertSee('ml-4 border-l border-zinc-800', false);
+        $response->assertSee('ml-4 border-l border-hairline', false);
     }
 
     public function test_edit_comment_stores_old_body_in_activity_log(): void

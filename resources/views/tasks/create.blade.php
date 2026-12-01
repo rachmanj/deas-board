@@ -2,7 +2,7 @@
 
 @section('content')
     @if($errors->any())
-        <div class="mb-4 rounded-lg border border-red-900/50 bg-red-950/40 px-4 py-3 text-sm text-red-300" role="alert">
+        <div class="mb-4 rounded-lg border border-red-900/50 bg-red-950/40 px-4 py-3 text-sm text-danger" role="alert">
             <ul class="list-inside list-disc">
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -11,8 +11,8 @@
         </div>
     @endif
 
-    <div class="mx-auto max-w-2xl rounded-xl border border-zinc-800 bg-zinc-900 p-4 sm:p-6">
-        <h2 class="mb-4 text-base font-semibold text-zinc-100">Task baru</h2>
+    <div class="mx-auto max-w-2xl rounded-card border border-hairline bg-surface-card p-4 sm:p-6">
+        <h2 class="mb-4 text-base font-semibold text-primary">Task baru</h2>
         @include('partials.task-form', [
             'task' => null,
             'statusLabels' => $statusLabels,

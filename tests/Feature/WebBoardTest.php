@@ -161,7 +161,7 @@ class WebBoardTest extends TestCase
             ->assertOk()
             ->assertSee('LAP-KEU', false)
             ->assertSee('(34926)', false)
-            ->assertSee('text-zinc-400">(34926)', false);
+            ->assertSee('text-secondary">(34926)', false);
     }
 
     public function test_board_session_filter_option_includes_topic_id(): void

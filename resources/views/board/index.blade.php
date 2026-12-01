@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @push('page-title-meta')
-    <span id="board-refresh-status" class="mt-0.5 block text-xs text-zinc-400" aria-live="polite"></span>
+    <span id="board-refresh-status" class="mt-0.5 block text-xs text-secondary" aria-live="polite"></span>
 @endpush
 
 @section('content')
@@ -11,7 +11,7 @@
         x-init="init()"
     >
         @if($errors->any())
-            <div class="mb-4 rounded-lg border border-red-900/50 bg-red-950/40 px-4 py-3 text-sm text-red-300" role="alert">
+            <div class="mb-4 rounded-lg border border-red-900/50 bg-red-950/40 px-4 py-3 text-sm text-danger" role="alert">
                 <ul class="list-inside list-disc">
                     @foreach($errors->all() as $error)
                         <li>{{ $error }}</li>

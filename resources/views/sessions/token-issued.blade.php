@@ -2,9 +2,9 @@
 
 @section('content')
     <div class="mx-auto max-w-2xl space-y-4">
-        <p class="text-sm text-zinc-400">
-            Token API untuk <span class="text-zinc-200">{{ $session->label }}</span> ({{ $session->topic_id }}).
-            Nama token: <span class="text-zinc-300">{{ $tokenName }}</span>.
+        <p class="text-sm text-secondary">
+            Token API untuk <span class="text-primary">{{ $session->label }}</span> ({{ $session->topic_id }}).
+            Nama token: <span class="text-secondary">{{ $tokenName }}</span>.
         </p>
 
         <div class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-200" role="alert">
@@ -12,12 +12,12 @@
         </div>
 
         <div>
-            <label for="issued-token" class="mb-1 block text-sm text-zinc-400">Token</label>
+            <label for="issued-token" class="mb-1 block text-sm text-secondary">Token</label>
             <div class="flex flex-col gap-2 sm:flex-row">
                 <input id="issued-token" type="text" readonly value="{{ $plainTextToken }}"
-                       class="min-h-11 flex-1 rounded-lg border border-zinc-800 bg-zinc-950 px-3 font-mono text-xs text-zinc-100 focus:outline-none focus:ring-2 focus:ring-teal-500/40">
+                       class="min-h-11 flex-1 rounded-lg border border-hairline bg-surface-base px-3 font-mono text-xs text-primary focus:outline-none focus:ring-2 focus:ring-accent/40">
                 <button type="button" id="copy-token"
-                        class="inline-flex min-h-11 sm:min-h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-xl border border-zinc-800/80 px-3.5 text-center text-sm font-medium text-zinc-300 hover:bg-zinc-800/60 hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/60 focus-visible:ring-offset-1 focus-visible:ring-offset-zinc-900">
+                        class="inline-flex min-h-11 sm:min-h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-card border border-hairline/80 px-3.5 text-center text-sm font-medium text-secondary hover:bg-surface-raised/60 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-1 focus-visible:ring-offset-surface-card">
                     Salin
                 </button>
             </div>
@@ -25,7 +25,7 @@
         </div>
 
         <a href="{{ route('sessions') }}"
-           class="inline-flex min-h-11 sm:min-h-10 items-center justify-center rounded-xl border border-zinc-800/80 px-3.5 text-center text-sm font-medium text-zinc-300 hover:bg-zinc-800/60 hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/60 focus-visible:ring-offset-1 focus-visible:ring-offset-zinc-900">
+           class="inline-flex min-h-11 sm:min-h-9 items-center justify-center rounded-card border border-hairline/80 px-3.5 text-center text-sm font-medium text-secondary hover:bg-surface-raised/60 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-1 focus-visible:ring-offset-surface-card">
             Kembali ke daftar sesi
         </a>
     </div>

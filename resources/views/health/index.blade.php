@@ -3,10 +3,10 @@
 @section('content')
     <div class="space-y-8" id="health-panel">
         <div class="flex flex-wrap items-center gap-2 text-sm">
-            <span class="text-zinc-400">Done tanpa bukti:</span>
+            <span class="text-secondary">Done tanpa bukti:</span>
             @foreach ($doneWithoutEvidenceDayOptions as $option)
                 <a href="{{ route('health', ['days' => $option]) }}"
-                   class="rounded-lg px-2.5 py-1 {{ $doneWithoutEvidenceDays === $option ? 'bg-teal-500/15 text-teal-500' : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100' }} focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/60">
+                   class="rounded-lg px-2.5 py-1 {{ $doneWithoutEvidenceDays === $option ? 'bg-accent/15 text-accent' : 'text-secondary hover:bg-surface-raised hover:text-primary' }} focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60">
                     {{ $option }} hari
                 </a>
             @endforeach
