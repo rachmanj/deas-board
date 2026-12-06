@@ -21,6 +21,7 @@ class Task extends Model
         'status',
         'priority',
         'assignee_session_id',
+        'assigned_at',
         'project_id',
         'due_date',
         'start_date',
@@ -37,6 +38,7 @@ class Task extends Model
             'due_date' => 'date',
             'start_date' => 'date',
             'done_at' => 'datetime',
+            'assigned_at' => 'datetime',
         ];
     }
 

@@ -29,6 +29,16 @@
             <dd class="text-right">{{ $task->due_date?->format('d M Y') ?? 'Tidak ada' }}</dd>
         </div>
         <div class="flex justify-between gap-2">
+            <dt>Dibuat</dt>
+            <dd class="text-right">{{ $task->created_at?->format('d M Y') }}</dd>
+        </div>
+        @if($task->assigned_at && $task->assigned_at->format('Y-m-d') !== $task->created_at?->format('Y-m-d'))
+        <div class="flex justify-between gap-2">
+            <dt>Ditugaskan</dt>
+            <dd class="text-right">{{ $task->assigned_at?->format('d M Y') }}</dd>
+        </div>
+        @endif
+        <div class="flex justify-between gap-2">
             <dt>Prioritas</dt>
             <dd class="text-right font-medium {{ $priorityClass }}">{{ $priorityLabels[$task->priority] ?? $task->priority }}</dd>
         </div>

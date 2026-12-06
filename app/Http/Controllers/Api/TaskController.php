@@ -178,6 +178,7 @@ class TaskController extends Controller
                 'status' => $validated['status'] ?? 'todo',
                 'priority' => $validated['priority'] ?? 'normal',
                 'assignee_session_id' => $assigneeSessionId,
+                'assigned_at' => $assigneeSessionId !== null ? now() : null,
                 'project_id' => $validated['project_id'] ?? null,
                 'due_date' => $validated['due_date'] ?? null,
                 'start_date' => $validated['start_date'] ?? null,
@@ -263,6 +264,11 @@ class TaskController extends Controller
             || array_key_exists('session_topic_id', $validated)) {
             $newAssignee = $this->resolveAssigneeSessionId($validated);
             $changes['assignee_session_id'] = ['old' => $task->assignee_session_id, 'new' => $newAssignee];
+            if ($newAssignee === null) {
+                $task->assigned_at = null;
+            } elseif ((int) $newAssignee !== (int) $task->assignee_session_id) {
+                $task->assigned_at = now();
+            }
             $task->assignee_session_id = $newAssignee;
         }
         if (array_key_exists('project_id', $validated)) {

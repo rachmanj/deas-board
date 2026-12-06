@@ -150,13 +150,16 @@ class TaskController extends Controller
             return DB::transaction(function () use ($validated, $actor, $request) {
                 $placeholder = 'tmp-'.uniqid();
 
+                $assigneeSessionId = $validated['assignee_session_id'] ?? null;
+
                 $task = Task::create([
                     'code' => $placeholder,
                     'title' => $validated['title'],
                     'description_md' => $validated['description_md'] ?? null,
                     'status' => $validated['status'] ?? 'todo',
                     'priority' => $validated['priority'] ?? 'normal',
-                    'assignee_session_id' => $validated['assignee_session_id'] ?? null,
+                    'assignee_session_id' => $assigneeSessionId,
+                    'assigned_at' => $assigneeSessionId !== null ? now() : null,
                     'project_id' => $validated['project_id'] ?? null,
                     'due_date' => $validated['due_date'] ?? null,
                     'start_date' => $validated['start_date'] ?? null,
@@ -209,8 +212,14 @@ class TaskController extends Controller
             $task->priority = $validated['priority'];
         }
         if (array_key_exists('assignee_session_id', $validated)) {
-            $changes['assignee_session_id'] = ['old' => $task->assignee_session_id, 'new' => $validated['assignee_session_id']];
-            $task->assignee_session_id = $validated['assignee_session_id'];
+            $newAssignee = $validated['assignee_session_id'];
+            $changes['assignee_session_id'] = ['old' => $task->assignee_session_id, 'new' => $newAssignee];
+            if ($newAssignee === null) {
+                $task->assigned_at = null;
+            } elseif ((int) $newAssignee !== (int) $task->assignee_session_id) {
+                $task->assigned_at = now();
+            }
+            $task->assignee_session_id = $newAssignee;
         }
         if (array_key_exists('project_id', $validated)) {
             $task->project_id = $validated['project_id'];

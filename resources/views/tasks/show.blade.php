@@ -225,6 +225,12 @@
                         <dt class="text-xs text-tertiary">Dibuat</dt>
                         <dd class="break-words text-primary">{{ $task->created_at?->format('d M Y H:i') }}</dd>
                     </div>
+                    @if($task->assigned_at)
+                    <div class="grid grid-cols-1 gap-0.5">
+                        <dt class="text-xs text-tertiary">Ditugaskan</dt>
+                        <dd class="break-words text-primary">{{ $task->assigned_at?->format('d M Y H:i') }}</dd>
+                    </div>
+                    @endif
                     <div class="grid grid-cols-1 gap-0.5">
                         <dt class="text-xs text-tertiary">Diperbarui</dt>
                         <dd class="break-words text-primary">{{ $task->updated_at?->format('d M Y H:i') }}</dd>
