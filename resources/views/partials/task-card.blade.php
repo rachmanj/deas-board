@@ -7,7 +7,21 @@
     };
 @endphp
 <article class="rounded-lg border border-hairline bg-surface-base p-3 text-sm">
-    <div class="mb-1 font-mono text-xs text-secondary">{{ $task->code }}</div>
+    <div class="mb-1 flex items-center gap-2" x-data="taskCodeCopy()">
+        <span class="shrink-0 font-mono text-xs text-secondary" data-task-code="{{ $task->code }}">{{ $task->code }}</span>
+        <button type="button"
+                aria-label="Copy task code"
+                data-code="{{ $task->code }}"
+                @click="copy($el.dataset.code)"
+                class="inline-flex min-h-11 sm:min-h-9 min-w-11 sm:min-w-9 shrink-0 items-center justify-center whitespace-nowrap rounded-card border border-hairline bg-surface-card px-2 text-xs text-secondary transition-colors hover:bg-surface-raised/60 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <svg x-show="status === 'idle'" class="h-3.5 w-3.5 shrink-0" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10.5 5.5V4.5A1.5 1.5 0 0 0 9 3H4.5A1.5 1.5 0 0 0 3 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span x-show="status === 'copied'" x-cloak>Tersalin</span>
+            <span x-show="status === 'failed'" x-cloak>Gagal menyalin</span>
+        </button>
+    </div>
     <h3 class="mb-2 font-medium text-primary">
         <a href="{{ route('tasks.show', $task) }}" class="hover:text-accent-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
             {{ $task->title }}

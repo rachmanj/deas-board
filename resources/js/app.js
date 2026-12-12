@@ -177,6 +177,55 @@ window.taskCardStatus = function () {
     };
 };
 
+window.taskCodeCopy = function () {
+    return {
+        status: 'idle',
+        feedbackTimer: null,
+        async copy(code) {
+            let ok = false;
+
+            if (window.isSecureContext && typeof navigator.clipboard?.writeText === 'function') {
+                try {
+                    await navigator.clipboard.writeText(code);
+                    ok = true;
+                } catch (e) {
+                    ok = this.copyWithLegacy(code);
+                }
+            } else {
+                ok = this.copyWithLegacy(code);
+            }
+
+            this.showFeedback(ok);
+        },
+        copyWithLegacy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.top = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            textarea.setSelectionRange(0, textarea.value.length);
+            let ok = false;
+            try {
+                ok = document.execCommand('copy');
+            } catch (e) {
+                ok = false;
+            }
+            document.body.removeChild(textarea);
+            return ok;
+        },
+        showFeedback(ok) {
+            this.status = ok ? 'copied' : 'failed';
+            if (this.feedbackTimer) {
+                clearTimeout(this.feedbackTimer);
+            }
+            this.feedbackTimer = setTimeout(() => {
+                this.status = 'idle';
+            }, 1500);
+        },
+    };
+};
+
 window.taskLabelPicker = function (initialSelected, labelsUrl) {
     return {
         labels: [],
