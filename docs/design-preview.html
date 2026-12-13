@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dea's Board — pratinjau DESIGN.md</title>
+<style>
+  :root{
+    --surface-base:#0e1011; --surface-card:#16191b; --surface-raised:#1b1f22;
+    --hairline:rgba(255,255,255,.14); --hairline-soft:rgba(255,255,255,.075);
+    --text-primary:#e9edf0; --text-secondary:#a9b3ba; --text-tertiary:#9ba5ac;
+    --accent:#14b8a6; --accent-strong:#2dd4bf; --on-accent:#0e1011;
+    --success:#37d391; --warning:#ffa24d; --danger:#ff5d5d;
+    --radius-control:6px; --radius-card:10px;
+    --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--surface-base);color:var(--text-primary);
+    font-family:var(--font);font-variant-numeric:tabular-nums;font-size:14px;line-height:1.7142857}
+  .wrap{max-width:1120px;margin:0 auto;padding:32px 24px 64px}
+  header{border-bottom:1px solid var(--hairline);padding-bottom:16px;margin-bottom:28px}
+  h1{font-size:20px;font-weight:600;margin:0 0 4px}
+  .sub{color:var(--text-secondary);font-size:13px;margin:0}
+  section{margin-bottom:32px}
+  h2{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+     color:var(--text-tertiary);margin:0 0 12px}
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+  .swatch{background:var(--surface-card);border:1px solid var(--hairline-soft);
+    border-radius:var(--radius-card);padding:12px}
+  .chip{height:44px;border-radius:var(--radius-control);border:1px solid var(--hairline);margin-bottom:8px}
+  .name{font-size:13px;color:var(--text-primary)}
+  .meta{font-size:12px;color:var(--text-secondary)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;
+    min-height:36px;padding:0 14px;border-radius:var(--radius-card);font-size:13px;font-weight:500;
+    border:1px solid transparent}
+  .btn-primary{background:rgba(20,184,166,.9);color:var(--on-accent);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .btn-primary:hover{background:var(--accent)}
+  .btn-secondary{background:transparent;border-color:rgba(255,255,255,.13);color:var(--text-secondary)}
+  .btn-secondary:hover{background:rgba(27,31,34,.6);color:var(--text-primary)}
+  .badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+    border:1px solid var(--hairline);padding:2px 10px;font-size:12px;box-shadow:none}
+  .b-open{color:var(--text-secondary)} .b-done{color:var(--success)}
+  .b-blocked{color:var(--danger)} .b-review{color:var(--warning)}
+  .card{background:var(--surface-card);border:1px solid var(--hairline-soft);
+    border-radius:var(--radius-card);padding:14px}
+  table{width:100%;border-collapse:collapse}
+  th{background:transparent;border-bottom:1px solid var(--hairline-soft);
+     color:var(--text-tertiary);font-size:11.5px;font-weight:600;letter-spacing:.04em;
+     text-transform:uppercase;text-align:left;padding:6px 8px}
+  td{border-bottom:1px solid var(--hairline-soft);padding:8px;font-size:14px}
+  td.num{text-align:right}
+  input,select{background:var(--surface-raised);border:1px solid var(--hairline);color:var(--text-primary);
+    border-radius:var(--radius-control);min-height:36px;padding:0 10px;font:inherit}
+  input:focus-visible,select:focus-visible{outline:none;
+    box-shadow:0 0 0 1px var(--surface-card),0 0 0 3px rgba(20,184,166,.6)}
+  .type p{margin:0 0 6px}
+  .t-15{font-size:15px} .t-14{font-size:14px} .t-13{font-size:13px} .t-12{font-size:12px}
+  .t-115{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary);font-weight:600}
+  .muted{color:var(--text-secondary)}
+  .swatch .hex{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--text-tertiary)}
+  footer{border-top:1px solid var(--hairline);padding-top:12px;color:var(--text-tertiary);font-size:12px}
+  @media (max-width:860px){
+    .btn, input, select{min-height:44px;min-width:44px}
+    .wrap{padding:20px 16px 48px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Dea's Board — pratinjau DESIGN.md</h1>
+    <p class="sub">Katalog visual token dari <code>resources/css/app.css</code>. Mode gelap saja (dark-only).
+    Angka kontras dihitung WCAG 2.1 pada 13 Des 2026.</p>
+  </header>
+
+  <section>
+    <h2>Warna dan peran</h2>
+    <div class="grid">
+      <div class="swatch"><div class="chip" style="background:var(--surface-base)"></div>
+        <div class="name">surface-base</div><div class="hex">#0e1011</div><div class="meta">latar halaman</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--surface-card)"></div>
+        <div class="name">surface-card</div><div class="hex">#16191b</div><div class="meta">kartu dan panel</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--surface-raised)"></div>
+        <div class="name">surface-raised</div><div class="hex">#1b1f22</div><div class="meta">menu, popover, chip</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--accent)"></div>
+        <div class="name">accent</div><div class="hex">#14b8a6</div><div class="meta">satu-satunya warna aksi · 7,10:1</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--success)"></div>
+        <div class="name">success</div><div class="hex">#37d391</div><div class="meta">status selesai · 9,16:1</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--warning)"></div>
+        <div class="name">warning</div><div class="hex">#ffa24d</div><div class="meta">menunggu atau terlambat · 8,85:1</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--danger)"></div>
+        <div class="name">danger</div><div class="hex">#ff5d5d</div><div class="meta">galat dan penolakan · 5,87:1</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--hairline)"></div>
+        <div class="name">hairline</div><div class="hex">rgba(255,255,255,.14)</div><div class="meta">pemisah utama</div></div>
+    </div>
+  </section>
+
+  <section class="type">
+    <h2>Tipografi</h2>
+    <div class="card">
+      <p class="t-15" style="font-weight:600">Judul panel 15 px bobot 600</p>
+      <p class="t-14">Isi tabel dan kartu 14 px, line-height 1,7142857</p>
+      <p class="t-13 muted">Metadata 13 px warna secondary (8,28:1)</p>
+      <p class="t-12 muted">Keterangan 12 px warna secondary</p>
+      <p class="t-115">Judul kolom tabel 11,5 px huruf besar</p>
+      <p class="t-14">Angka tabular: 1.204.567 · 89.114 · 3,54</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tombol dan fokus</h2>
+    <div class="card">
+      <div class="row">
+        <button class="btn btn-primary">Simpan</button>
+        <button class="btn btn-secondary">Batal</button>
+        <input placeholder="Cari kode tiket" aria-label="Cari kode tiket" style="min-width:220px">
+        <select aria-label="Status"><option>Semua status</option></select>
+      </div>
+      <p class="meta" style="margin:10px 0 0">Tinggi kontrol 36 px desktop, 44 px ponsel. Fokus: ring 2 px aksen/60 dengan offset 1 px.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Label status</h2>
+    <div class="card">
+      <div class="row">
+        <span class="badge b-open">terbuka</span>
+        <span class="badge b-review">review</span>
+        <span class="badge b-blocked">blocked</span>
+        <span class="badge b-done">selesai</span>
+        <span class="badge" style="color:var(--text-tertiary)">tanpa sesi</span>
+      </div>
+      <p class="meta" style="margin:10px 0 0">Pil penuh, garis rambut, tanpa bayangan. Arti selalu dibawa teks, bukan warna saja.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tabel</h2>
+    <div class="card" style="padding:0">
+      <table>
+        <thead><tr><th>Kode</th><th>Tugas</th><th>Sesi</th><th style="text-align:right">Komentar</th></tr></thead>
+        <tbody>
+          <tr><td class="num">CLK-156</td><td>Rilis keamanan PHP</td><td class="muted">Sesi 9</td><td class="num">6</td></tr>
+          <tr><td class="num">CLK-112</td><td>Pencatatan pelunasan Hexindo</td><td class="muted">Sesi 8</td><td class="num">1</td></tr>
+          <tr><td class="num">CLK-95</td><td>Rekonsiliasi bank Desember</td><td class="muted">Sesi 9</td><td class="num">7</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Bentuk dan kedalaman</h2>
+    <div class="row">
+      <div class="card" style="border-radius:var(--radius-control);padding:10px 14px">radius kontrol 6 px</div>
+      <div class="card" style="border-radius:var(--radius-card);padding:10px 14px">radius kartu 10 px</div>
+      <span class="badge b-open">radius pil 999 px</span>
+    </div>
+    <p class="meta" style="margin:10px 0 0">Tanpa bayangan pada permukaan. Satu-satunya bayangan: tombol aksi utama.</p>
+  </section>
+
+  <footer>Dea's Board · DESIGN.md v1.0.0 · token tunggal <code>@theme</code> di <code>resources/css/app.css</code></footer>
+</div>
+</body>
+</html>
