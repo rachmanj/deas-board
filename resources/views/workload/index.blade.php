@@ -58,7 +58,7 @@
                                 <div class="w-40 shrink-0">
                                     <span class="block truncate text-sm text-primary">{{ $row['label'] }}</span>
                                     @if($row['topic_id'])<span class="text-xs tabular-nums text-tertiary">#{{ $row['topic_id'] }}</span>@endif
-                                    @if(! $row['is_active'])
+                                    @if(! $row['is_active'] && $row['id'] !== null)
                                         <span class="text-xs text-tertiary">Inactive</span>
                                     @endif
                                 </div>
