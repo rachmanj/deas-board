@@ -27,6 +27,10 @@
                    class="min-h-11 sm:min-h-9 rounded-lg px-3 py-2 text-sm {{ request()->routeIs('sessions*') ? 'bg-accent/15 text-accent' : 'text-secondary hover:bg-surface-raised hover:text-primary' }} focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-1 focus-visible:ring-offset-surface-card">
                     Sessions
                 </a>
+                <a href="{{ route('workload') }}"
+                   class="min-h-11 sm:min-h-9 rounded-lg px-3 py-2 text-sm {{ request()->routeIs('workload') ? 'bg-accent/15 text-accent' : 'text-secondary hover:bg-surface-raised hover:text-primary' }} focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-1 focus-visible:ring-offset-surface-card">
+                    Workload
+                </a>
                 <a href="{{ route('health') }}"
                    class="min-h-11 sm:min-h-9 rounded-lg px-3 py-2 text-sm {{ request()->routeIs('health') ? 'bg-accent/15 text-accent' : 'text-secondary hover:bg-surface-raised hover:text-primary' }} focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-1 focus-visible:ring-offset-surface-card">
                     Kesehatan

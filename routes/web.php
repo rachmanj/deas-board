@@ -11,6 +11,7 @@ use App\Http\Controllers\Web\TaskController;
 use App\Http\Controllers\Web\TaskListController;
 use App\Http\Controllers\Web\HealthController;
 use App\Http\Controllers\Web\TaskStatusController;
+use App\Http\Controllers\Web\WorkloadController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -43,6 +44,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/mentions.json', [MentionController::class, 'index'])->name('mentions.json');
     Route::get('/labels.json', [LabelController::class, 'index'])->name('labels.json');
     Route::get('/sessions', [SessionController::class, 'index'])->name('sessions');
+    Route::get('/workload', [WorkloadController::class, 'index'])->name('workload');
     Route::post('/sessions', [SessionController::class, 'store'])->name('sessions.store');
     Route::patch('/sessions/{session}', [SessionController::class, 'update'])->name('sessions.update');
     Route::patch('/sessions/{session}/activate', [SessionController::class, 'activate'])->name('sessions.activate');
