@@ -4,7 +4,7 @@ namespace App\Support;
 
 final class Mojibake
 {
-    public const DETECTION_PATTERN = '/â[\x{2020}\x{20AC}\x{2026}\x{2021}\x{2018}\x{2019}\x{201C}\x{201D}].|â[\x{0080}\x{0086}].|â€.|Ã©|Ã¢|Ã¨|Ã¡|Ã³|Ã¼|Ã±|Ã‰|Ã§|Ã´/u';
+    public const DETECTION_PATTERN = '/â[\x{0080}-\x{00FF}\x{0152}\x{0153}\x{0160}\x{0161}\x{0178}\x{017D}\x{017E}\x{0192}\x{02C6}\x{02DC}\x{2013}\x{2014}\x{2018}\x{2019}\x{201A}\x{201C}\x{201D}\x{201E}\x{2020}\x{2021}\x{2022}\x{2026}\x{2030}\x{2039}\x{203A}\x{20AC}\x{2122}]{1,2}|Ã©|Ã¢|Ã¨|Ã¡|Ã³|Ã¼|Ã±|Ã‰|Ã§|Ã´/u';
 
     /**
      * @var array<string, string>
@@ -254,6 +254,10 @@ final class Mojibake
 
         $map = [];
         for ($byte = 0xA0; $byte <= 0xFF; $byte++) {
+            $map[$byte] = $byte;
+        }
+
+        foreach ([0x81, 0x8D, 0x8F, 0x90, 0x9D] as $byte) {
             $map[$byte] = $byte;
         }
 

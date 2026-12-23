@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\NormalizesText;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -12,7 +13,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Task extends Model
 {
+    use NormalizesText;
     use SoftDeletes;
+
+    protected array $normalizedFields = ['title', 'description_md', 'external_ref'];
 
     protected $fillable = [
         'code',

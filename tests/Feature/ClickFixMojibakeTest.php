@@ -7,6 +7,8 @@ use App\Models\TaskComment;
 use App\Models\User;
 use App\Support\Mojibake;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class ClickFixMojibakeTest extends TestCase
@@ -114,7 +116,7 @@ class ClickFixMojibakeTest extends TestCase
     public function test_dry_run_reports_without_writing_and_shows_real_characters(): void
     {
         $broken = $this->brokenUtf8('→ dan — faktur');
-        Task::create([
+        DB::table('tasks')->insert([
             'code' => 'CLK-MJ',
             'title' => $broken,
             'status' => 'todo',
@@ -133,7 +135,7 @@ class ClickFixMojibakeTest extends TestCase
     public function test_dry_run_sample_shows_arrow_and_em_dash_fixed_not_question_marks(): void
     {
         $title = $this->brokenUtf8('A → B — selesai');
-        Task::create([
+        DB::table('tasks')->insert([
             'code' => 'CLK-DR',
             'title' => $title,
             'status' => 'todo',
@@ -154,7 +156,7 @@ class ClickFixMojibakeTest extends TestCase
             .$this->brokenUtf8('→')
             .' 🎉';
 
-        Task::create([
+        DB::table('tasks')->insert([
             'code' => 'CLK-MIX',
             'title' => $title,
             'status' => 'todo',
@@ -166,7 +168,7 @@ class ClickFixMojibakeTest extends TestCase
         $exitCode = $this->artisan('click:fix-mojibake', ['--dry-run' => true]);
         $this->assertSame(0, $exitCode);
 
-        $output = \Illuminate\Support\Facades\Artisan::output();
+        $output = Artisan::output();
 
         $this->assertStringContainsString('🚀 sudah benar → dan rusak — juga → 🎉', $output);
         $this->assertStringContainsString('diperbaiki: 1', $output);
@@ -176,13 +178,14 @@ class ClickFixMojibakeTest extends TestCase
     public function test_apply_repairs_common_sequences_and_second_run_is_no_op(): void
     {
         $title = $this->brokenUtf8('A → B — C ’');
-        $task = Task::create([
+        DB::table('tasks')->insert([
             'code' => 'CLK-FIX',
             'title' => $title,
             'description_md' => $this->brokenUtf8('Panah → seharusnya ok'),
             'status' => 'todo',
             'priority' => 'normal',
         ]);
+        $task = Task::query()->where('code', 'CLK-FIX')->firstOrFail();
 
         $this->artisan('click:fix-mojibake', ['--apply' => true])
             ->assertSuccessful()
@@ -201,7 +204,7 @@ class ClickFixMojibakeTest extends TestCase
     public function test_apply_twice_is_idempotent(): void
     {
         $title = $this->brokenUtf8('Satu → dua — tiga');
-        Task::create([
+        DB::table('tasks')->insert([
             'code' => 'CLK-IDEM',
             'title' => $title,
             'status' => 'todo',
@@ -256,7 +259,7 @@ class ClickFixMojibakeTest extends TestCase
         $exitCode = $this->artisan('click:fix-mojibake', ['--dry-run' => true]);
         $this->assertSame(0, $exitCode);
 
-        $output = \Illuminate\Support\Facades\Artisan::output();
+        $output = Artisan::output();
 
         $this->assertStringContainsString('dilewati: 1', $output);
         $this->assertStringContainsString('poli mojibake tersisa', $output);

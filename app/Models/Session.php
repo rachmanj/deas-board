@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\NormalizesText;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -10,6 +11,9 @@ use Laravel\Sanctum\HasApiTokens;
 class Session extends Model
 {
     use HasApiTokens;
+    use NormalizesText;
+
+    protected array $normalizedFields = ['label', 'notes'];
 
     protected $fillable = [
         'label',

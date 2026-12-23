@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\NormalizesText;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,7 +12,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TaskComment extends Model
 {
+    use NormalizesText;
     use SoftDeletes;
+
+    protected array $normalizedFields = ['body_md'];
 
     protected $fillable = [
         'task_id',
